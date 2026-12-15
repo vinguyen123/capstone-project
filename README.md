@@ -47,7 +47,22 @@
 ---
 ## API Address and Routes
 
+## Live API and Routes
 
+- **Live API:** (https://amilynestes1028.pythonanywhere.com)
+- **API Documentation:** (https://amilynestes1028.pythonanywhere.com/docs)
+
+### Available API Routes
+
+All endpoints use the `GET` request method and return JSON data.
+
+- `/teams` — Summary of all 18 ACC teams.
+- `/teams/{team}` — Individual team summary and last five games.
+- `/games?date=YYYY-MM-DD` — Games on a specified date.
+- `/matchup?a=Virginia&b=Duke` — Comparison of two teams.
+- `/leaders?stat=points` — Player rankings by selected statistic.
+
+The `/teams` endpoint is used in Section 6 of the capstone notebook to generate Chart 4 directly from the live API.
 ---
 ## Reflection Answers
 1. For the 204 completed ESPN scoreboard games through December 13, 2026, our automated name-normalization process matched 155 of 166 unique ESPN teams directly to Bart Torvik's Division I ratings. The process started by standardizing team names through changing them to lowercase, replacing `&` with `and`, changing `State` to `St`, and removing punctuation. This left us with 11 teams that couldn't be matched automatically. Ten of the teams were Division I with slight differences in how their names were written (`Miami` → `Miami FL`, `American University` → `American`, `Texas A&M-Corpus Christi` → `Texas A&M Corpus Chris`, `Loyola Maryland` → `Loyola MD`, `Ole Miss` → `Mississippi`, `UConn` → `Connecticut`, `UAlbany` → `Albany`, `Bethune-Cookman` → `Bethune Cookman`, `Long Island University` → `LIU`, and `SE Louisiana` → `Southeastern Louisiana`). We handled these differences using a manual mapping dictionary. The only team that wasn't matched was `Adams State`, an NCAA Division II school, which was assigned `torvik_name = None`. This matching step was important for ACC teams. If a school such as `Miami` or `NC State` had remained unmatched (`torvik_name = NULL`), the inner joins between `teams` and `ratings` in Questions 1, 2, 4, and 6 would have excluded that school from our charts, ACC standings, and API responses without any obvious indication that data was missing.
