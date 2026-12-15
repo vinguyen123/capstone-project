@@ -59,7 +59,7 @@ All endpoints use the `GET` request method and return JSON data.
 - `/teams` — Summary of all 18 ACC teams.
 - `/teams/{team}` — Individual team summary and last five games.
 - `/games?date=YYYY-MM-DD` — Games on a specified date.
-- `/matchup?a=Virginia&b=Duke` — Comparison of two teams.
+- `/matchup?a=...&b=...` — Comparison of two teams.
 - `/leaders?stat=points` — Player rankings by selected statistic.
 
 The `/teams` endpoint is used in Section 6 of the capstone notebook to generate Chart 4 directly from the live API.
